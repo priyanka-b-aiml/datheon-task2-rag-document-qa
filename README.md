@@ -1,4 +1,4 @@
-![RAG Banner](https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,40:4338CA,100:06B6D4&height=220&section=header&text=RAG%20Document%20Q%26A&fontSize=36&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=Datheon%20Internship%20%7C%20Task%202&descAlignY=58&descSize=17)
+
 
 <div align="center">
 
