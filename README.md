@@ -1,166 +1,154 @@
+# 📚 Datheon Task 2 — RAG Document Q&A Assistant
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=chainlink&logoColor=white" alt="LangChain" />
+  <img src="https://img.shields.io/badge/ChromaDB-6C47FF?style=for-the-badge&logoColor=white" alt="ChromaDB" />
+  <img src="https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
+</p>
 
-<div align="center">
-
-# 📚 RAG Document Q&A Assistant
-
-### Ask questions. Retrieve context. Generate grounded answers.
-
-A Python-based **Retrieval-Augmented Generation (RAG)** application that loads PDF and TXT documents, retrieves relevant information using vector similarity search, and generates answers using Google Gemini.
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-6C47FF?style=for-the-badge)
-![Gemini](https://img.shields.io/badge/Google_Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
-![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
-
-</div>
+<p align="center">
+  <strong>An AI-powered document question-answering system using Retrieval-Augmented Generation (RAG).</strong>
+</p>
 
 ---
 
 ## 🌟 Project Overview
 
-This project demonstrates how **Retrieval-Augmented Generation (RAG)** combines document retrieval with a language model to answer questions using relevant document context.
+The **RAG Document Q&A Assistant** is developed as part of Datheon Academy's Task 2. It uses Python, LangChain, vector embeddings, ChromaDB, and Google Gemini to retrieve relevant information from documents and generate context-based answers.
 
-Instead of relying only on the language model's general knowledge, the application retrieves relevant text chunks from the provided documents and supplies them as context for answer generation.
+Instead of relying only on the language model's general knowledge, the system retrieves relevant document sections and uses them as context to answer user questions.
 
-## ✨ Features
+## ✨ Key Features
 
-- 📄 **PDF and TXT Support** — Load text from PDF and plain-text files.
-- ✂️ **Recursive Text Chunking** — Split documents into manageable chunks with overlap.
-- 🧠 **Text Embeddings** — Convert text into numerical vectors using Sentence Transformers.
-- 🗄️ **Vector Database** — Store document chunks in ChromaDB.
-- 🔎 **Semantic Retrieval** — Retrieve relevant chunks for a user's question.
-- 🤖 **AI-Powered Answers** — Generate context-based answers using Google Gemini.
-- 🛡️ **Context-Grounded Responses** — Instruct the model to avoid unsupported answers.
-- ❓ **Out-of-Context Handling** — Return a fallback message when the answer is unavailable.
+- 📄 **Document Loading** — Loads text and PDF documents.
+- ✂️ **Text Chunking** — Splits documents into smaller, manageable chunks using recursive text splitting.
+- 🧠 **Text Embeddings** — Converts text chunks into numerical vector representations.
+- 🗄️ **Vector Database** — Stores and searches document embeddings using ChromaDB.
+- 🔍 **Semantic Retrieval** — Finds document sections relevant to a user's question.
+- 💬 **Context-Grounded Answers** — Uses retrieved information to generate responses with Google Gemini.
+- 🔗 **RAG Pipeline** — Connects document processing, retrieval, and answer generation into one workflow.
+
+## 🏗️ System Workflow
+
+```text
+          📄 Input Documents
+             PDF / TXT
+                 |
+                 v
+        📥 Document Loading
+                 |
+                 v
+          ✂️ Text Chunking
+                 |
+                 v
+          🧠 Embeddings
+                 |
+                 v
+           🗄️ ChromaDB
+          Vector Storage
+                 |
+                 v
+          ❓ User Question
+                 |
+                 v
+          🔍 Relevant Search
+                 |
+                 v
+        📚 Retrieved Context
+                 |
+                 v
+          🤖 Google Gemini
+                 |
+                 v
+          💬 Final Answer
+```
 
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| LangChain | Document processing and retrieval workflow |
-| RecursiveCharacterTextSplitter | Text chunking |
-| Sentence Transformers | Text embeddings |
+| LangChain | Document processing and RAG pipeline |
 | ChromaDB | Vector storage and similarity search |
-| PyPDF | PDF text extraction |
-| Google Gemini API | Answer generation |
+| Hugging Face Embeddings | Text embedding generation |
+| Sentence Transformers | Embedding model support |
+| Google Gemini | Context-based answer generation |
+| PyPDF | PDF document loading |
 | Kaggle Notebooks | Development and testing |
 
-## 🔄 How It Works
+## 📂 Project Structure
 
-```mermaid
-flowchart TD
-    A[📄 PDF or TXT Document] --> B[📖 Extract Text]
-    B --> C[✂️ Recursive Text Chunking]
-    C --> D[🧠 Generate Embeddings]
-    D --> E[(🗄️ ChromaDB Vector Store)]
-    F[❓ User Question] --> G[🔎 Similarity Search]
-    E --> G
-    G --> H[📚 Retrieve Relevant Context]
-    H --> I[🤖 Google Gemini]
-    I --> J[💬 Context-Based Answer]
-
-    style A fill:#DBEAFE,stroke:#2563EB,color:#111827
-    style E fill:#EDE9FE,stroke:#7C3AED,color:#111827
-    style I fill:#D1FAE5,stroke:#059669,color:#111827
-    style J fill:#CFFAFE,stroke:#0891B2,color:#111827
+```text
+datheon-task2-rag-document-qa/
+│
+├── datheon-task2-rag-document-qa.ipynb
+├── ai_ml_notes.txt
+├── requirements.txt
+└── README.md
 ```
 
-## 🧪 Example Questions
-
-**Question:** What is machine learning?
-
-**Expected answer:** Machine Learning is a branch of AI that enables computers to learn patterns from data and make predictions.
-
-**Question:** What is deep learning?
-
-**Expected answer:** Deep Learning uses neural networks with multiple layers to learn complex patterns from large datasets.
-
-**Question:** What is the capital of Japan?
-
-**Expected answer:** If this information is absent from the retrieved document context, the application should return its configured fallback message.
-
-*These are illustrative examples based on the sample document. Actual responses depend on the retrieved context.*
-
-## 🚀 Getting Started
+## ⚙️ Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/priyanka-b-aiml/Datheon_Python_Generative_AI_LangChain_Internship.git
-cd Datheon_Python_Generative_AI_LangChain_Internship
+git clone https://github.com/priyanka-b-aiml/datheon-task2-rag-document-qa.git
+cd datheon-task2-rag-document-qa
 ```
 
 ### 2. Install dependencies
 
 ```bash
-pip install -r Task-2-RAG-Document-QA/requirements.txt
+pip install -r requirements.txt
 ```
 
 ### 3. Configure the Gemini API key
 
-Set the `GEMINI_API_KEY` environment variable securely, or configure the key using Kaggle Secrets when running in Kaggle.
+Configure `GEMINI_API_KEY` securely through your notebook platform's secret manager or an environment variable.
 
-Never hardcode or commit API keys to GitHub.
+**Never hardcode or upload API keys to GitHub.**
 
 ### 4. Run the notebook
 
-Open `datheon-task2-rag-document-qa.ipynb` in Kaggle or a compatible Jupyter environment and execute the notebook cells in order.
+Open `datheon-task2-rag-document-qa.ipynb` in Kaggle or a compatible Jupyter environment, configure the required secrets, and execute the cells in order.
 
-## 📂 Project Structure
+## 🧪 Example Use Case
 
-```text
-Task-2-RAG-Document-QA/
-├── README.md
-├── datheon-task2-rag-document-qa.ipynb
-├── ai_ml_notes.txt
-└── requirements.txt
-```
+**Document:** AI and Machine Learning notes.
+
+**User question:** What is machine learning?
+
+**RAG pipeline:**
+1. Searches the vector database for relevant document chunks.
+2. Retrieves the most relevant context.
+3. Passes the context and question to Google Gemini.
+4. Generates an answer based on the retrieved information.
 
 ## 🎯 Learning Outcomes
 
-- Understanding the fundamentals of Retrieval-Augmented Generation.
-- Loading and processing PDF and TXT documents.
-- Splitting documents using recursive text chunking.
-- Generating embeddings with Sentence Transformers.
-- Building a vector store with ChromaDB.
-- Performing similarity-based document retrieval.
-- Connecting a language model API to a RAG pipeline.
-- Handling questions that cannot be answered from the available context.
-
-## 🔐 Security & Limitations
-
-- API credentials must remain private.
-- Answers depend on the quality of document extraction and retrieval.
-- The model is instructed to use retrieved context, but its responses should still be checked for accuracy.
-- Scanned PDFs may require OCR if they do not contain extractable text.
+- Understanding Retrieval-Augmented Generation (RAG).
+- Loading and processing PDF and text documents.
+- Implementing recursive text chunking.
+- Generating vector embeddings.
+- Using ChromaDB for semantic retrieval.
+- Connecting retrieved context with a large language model.
+- Building document-based question-answering applications.
+- Managing API credentials securely.
 
 ## 👩‍💻 Author
 
 **Priyanka Balamurugan**
 
-🎓 B.Tech — Artificial Intelligence and Machine Learning
+- GitHub: [@priyanka-b-aiml](https://github.com/priyanka-b-aiml)
+- LinkedIn: [Priyanka Balamurugan](https://www.linkedin.com/in/priyanka-balamurugan-471915382/)
 
-🔗 [GitHub Profile](https://github.com/priyanka-b-aiml)
+## 🏆 Program
 
-💼 [LinkedIn Profile](https://www.linkedin.com/in/priyanka-balamurugan-471915382/)
-
-## 🏆 Internship Project
-
-**Datheon Academy — Python + Generative AI & LangChain Internship**
-
-**Task 2:** RAG Document Q&A Assistant
+**Datheon Academy — Task 2: RAG Document Q&A**
 
 ---
 
-<div align="center">
-
-### 💡 Learning AI, One Project at a Time!
-
-*Built as part of my hands-on learning journey in Generative AI and intelligent document systems.*
-
-![Footer](https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:4338CA,100:0F172A&height=100&section=footer)
-
-</div>
+<p align="center">
+  <strong>Built with Python, LangChain, and Google Gemini 🚀</strong>
+</p>
